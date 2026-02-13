@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #4f46e5;
+  --color-bg: #f8fafc;
+}
+
+@layer base {
+  :root {
+    --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* Accessible focus states */
+  :focus-visible {
+    @apply outline-none ring-4 ring-indigo-600 ring-offset-2;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: #0f172a;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-6 py-3 text-[10px] font-black transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none uppercase tracking-[0.2em];
+  }
+  
+  .btn-primary {
+    @apply bg-indigo-600 text-white shadow-xl shadow-indigo-100 hover:bg-indigo-700 hover:shadow-indigo-200 border-none;
+  }
+
+  .btn-outline {
+    @apply bg-white text-slate-900 border-2 border-slate-900 hover:bg-slate-900 hover:text-white;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border-2 border-slate-300 bg-slate-50 px-5 py-4 text-base font-black text-slate-900 focus:outline-none focus:ring-4 focus:ring-indigo-600 focus:bg-white transition-all;
+  }
+
+  .card {
+    @apply rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm hover:shadow-2xl hover:border-indigo-100 transition-all duration-500;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Page Transitions */
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Custom Utilities */
+.text-gradient {
+  @apply text-transparent bg-clip-text bg-gradient-to-br from-slate-900 to-slate-600;
+}
+
+
+/* Optimize animations for mobile performance */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
